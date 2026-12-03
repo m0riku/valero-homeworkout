@@ -1,0 +1,26 @@
+[
+  {
+    "id_latihan": 1,
+    "nama": "Kekuatan Tubuh Bagian Atas & Punggung",
+    "deskripsi": "Menguatkan dada, bahu, dan lengan dengan variasi push-up dan dip tanpa alat berat.",
+    "gambar": "assets/images/upper&backbody-hl.jpeg"
+  },
+  {
+    "id_latihan": 2,
+    "nama": "Kekuatan Tubuh Bagian Bawah (Kaki & Bokong)",
+    "deskripsi": "Membentuk dan menguatkan paha, bokong, dan pinggul dengan gerakan sederhana di rumah.",
+    "gambar": "assets/images/lowerbody-hl.jpeg"
+  },
+  {
+    "id_latihan": 3,
+    "nama": "Otot Inti (Perut & Punggung Bawah)",
+    "deskripsi": "Fokus menguatkan otot perut, oblik, dan punggung bawah untuk postur yang lebih stabil.",
+    "gambar": "assets/images/core-hl.jpeg"
+  },
+  {
+    "id_latihan": 4,
+    "nama": "Kardio, Kelincahan & Fleksibilitas",
+    "deskripsi": "Gerakan berintensitas tinggi untuk menaikkan detak jantung dan membakar kalori.",
+    "gambar": "assets/images/flexsibility-hl.jpeg"
+  }
+]
