@@ -26,7 +26,7 @@ class _HomeScreenState extends State<HomeScreen> {
   static const _cardioId = 4;
 
   final _repo = WorkoutRepository.instance;
-  // Home is only shown after onboarding, so the profile always exists
+  // Home hanya tampil setelah onboarding, jadi profil pasti ada
   final Profile _profile = ProfileRepository.instance.profile!;
   late Future<_PlanData> _plan;
 
@@ -55,21 +55,20 @@ class _HomeScreenState extends State<HomeScreen> {
     await Navigator.of(context).push(
       MaterialPageRoute(builder: (_) => WorkoutDetailScreen(workout: workout)),
     );
-    // Reload so a just-completed step is checked right away
+    // Muat ulang agar langkah yang baru selesai langsung tercentang
     if (mounted) setState(() => _plan = _loadPlan());
   }
 
-  // Today's main workout, rotating according to the user's goal pattern
+  // Latihan utama hari ini, berputar sesuai pola tujuan pengguna
   int get _mainWorkoutId => _profile.goal.workoutForDay(DateTime.now());
 
-  // The main workout is always included; other categories are added as long as
-  // the total estimate still fits within the user's workout time
+  // Latihan utama ditambah kategori lain yang muat di waktu pengguna
   List<_PlanStep> _composePlan(_PlanData data) {
     final mainId = _mainWorkoutId;
     final limitSeconds = _profile.dailyMinutes * 60;
     var total = data.estimate(mainId);
 
-    // Cardio comes first as a warm-up, then categories following the goal rotation
+    // Kardio didahulukan sebagai pemanasan, lalu kategori sesuai rotasi tujuan
     final candidates = {_cardioId, ..._profile.goal.rotation, 3, 2, 1};
     final extras = <int>[];
     for (final id in candidates) {
@@ -83,7 +82,7 @@ class _HomeScreenState extends State<HomeScreen> {
     String name(int id) => categoryShortNames[id]!.replaceAll('\n', ' ');
 
     return [
-      // Cardio first as a warm-up if it fits
+      // Kardio dulu sebagai pemanasan jika waktunya cukup
       if (extras.remove(_cardioId))
         (workoutId: _cardioId, title: 'Pemanasan: ${name(_cardioId)}'),
       (workoutId: mainId, title: 'Latihan utama: ${name(mainId)}'),
@@ -157,7 +156,7 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  // data is null while loading
+  // data null selama loading
   Widget _buildPlan(_PlanData? data) {
     final steps = data == null ? const <_PlanStep>[] : _composePlan(data);
     final doneCount = data == null
@@ -256,11 +255,11 @@ class _PlanData {
   List<Exercise> _exercisesOf(int workoutId) =>
       exercises.where((g) => g.workoutId == workoutId).toList();
 
-  // Total estimated duration of one category, in seconds
+  // Total estimasi durasi satu kategori, dalam detik
   int estimate(int workoutId) =>
       _exercisesOf(workoutId).fold(0, (sum, g) => sum + g.estimatedSeconds);
 
-  // "Burpee · ±3 mnt" for a single exercise, "5 gerakan · ±16 mnt 28 dtk" for more
+  // "Burpee · ±3 mnt" untuk satu gerakan, "5 gerakan · ±16 mnt 28 dtk" untuk lebih
   String summary(int workoutId) {
     final list = _exercisesOf(workoutId);
     if (list.isEmpty) return 'Belum ada gerakan';
@@ -270,8 +269,7 @@ class _PlanData {
     return '$content · ±${formatDuration(estimate(workoutId))}';
   }
 
-  // Done if this workout was fully completed today;
-  // workouts ended early are not counted
+  // Selesai jika dituntaskan hari ini
   bool doneToday(int workoutId) {
     final now = DateTime.now();
     return history.any(

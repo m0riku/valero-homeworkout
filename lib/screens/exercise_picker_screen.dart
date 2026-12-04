@@ -9,11 +9,7 @@ import '../widgets/exercise_tile.dart';
 import '../widgets/page_header.dart';
 import '../widgets/state_view.dart';
 
-// Use case: Choose exercises
-// A custom workout is built from the exercises available in the app:
-// 1. Tap an exercise -> popup with photo, instructions, and reps/sets setup
-// 2. Continue -> popup to set rest seconds for each exercise
-// Returns the list of exercises in the order they were selected.
+// Use case: Pilih gerakan untuk latihan custom
 class ExercisePickerScreen extends StatefulWidget {
   const ExercisePickerScreen({super.key});
 
@@ -24,8 +20,7 @@ class ExercisePickerScreen extends StatefulWidget {
 class _ExercisePickerScreenState extends State<ExercisePickerScreen> {
   final _repo = WorkoutRepository.instance;
   late Future<_PickerData> _future;
-  // Selected exercises with the reps and sets chosen by the user.
-  // Map insertion order determines the exercise order in the workout.
+  // Gerakan terpilih, sesuai urutan dipilih
   final Map<int, Exercise> _selected = {};
 
   @override
@@ -67,8 +62,7 @@ class _ExercisePickerScreenState extends State<ExercisePickerScreen> {
       if (result.removed) {
         _selected.remove(g.exerciseId);
       } else {
-        // Map keeps insertion order, so updating an exercise that is
-        // already selected does not change its position
+        // Memperbarui gerakan yang sudah ada tidak mengubah posisinya
         _selected[g.exerciseId] = result.exercise!;
       }
     });
@@ -142,7 +136,7 @@ class _ExercisePickerScreenState extends State<ExercisePickerScreen> {
     }
 
     final data = snapshot.data!;
-    // Exercises are grouped by category so they are easy to find
+    // Gerakan dikelompokkan per kategori agar mudah dicari
     final groups = [
       for (final l in data.workouts)
         (
@@ -175,7 +169,7 @@ class _ExercisePickerScreenState extends State<ExercisePickerScreen> {
     return Padding(
       padding: const EdgeInsets.only(bottom: 10),
       child: ExerciseTile(
-        // Show the user's chosen reps and sets if already selected
+        // Tampilkan repetisi dan set pilihan pengguna jika sudah dipilih
         exercise: _selected[g.exerciseId] ?? g,
         number: index + 1,
         showRest: false,
@@ -194,10 +188,10 @@ class _PickerData {
   const _PickerData({required this.workouts, required this.exercises});
 }
 
-// exercise holds the new values; removed = true if it was deselected
+// exercise berisi nilai baru; removed = true jika batal dipilih
 typedef _DetailResult = ({Exercise? exercise, bool removed});
 
-// Exercise detail popup: photo, instructions, and reps/sets setup
+// Popup detail gerakan: foto, instruksi, dan atur repetisi/set
 class _DetailSheet extends StatefulWidget {
   final Exercise exercise;
   final bool isSelected;
@@ -287,8 +281,7 @@ class _DetailSheetState extends State<_DetailSheet> {
   }
 }
 
-// Rest setup popup: rest seconds between sets for each exercise,
-// also used as the pause before moving to the next exercise
+// Popup atur waktu istirahat tiap gerakan
 class _RestSheet extends StatefulWidget {
   final List<Exercise> exercises;
 
@@ -363,7 +356,7 @@ class _RestSheetState extends State<_RestSheet> {
   }
 }
 
-// Popup frame: handle, title, scrollable content, buttons at the bottom
+// Kerangka popup: handle, judul, konten scroll, tombol di bawah
 class _SheetFrame extends StatelessWidget {
   final String title;
   final String? subtitle;
@@ -634,7 +627,7 @@ class _SectionHeader extends StatelessWidget {
   }
 }
 
-// Circle showing the selection order, empty when not selected
+// Lingkaran berisi urutan pilihan, kosong jika belum dipilih
 class _SelectBadge extends StatelessWidget {
   final int order;
 

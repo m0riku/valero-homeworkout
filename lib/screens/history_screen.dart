@@ -9,7 +9,7 @@ import '../widgets/page_header.dart';
 import '../widgets/stat_card.dart';
 import '../widgets/state_view.dart';
 
-// Use case: Workout history
+// Use case: Histori latihan
 class HistoryScreen extends StatefulWidget {
   const HistoryScreen({super.key});
 

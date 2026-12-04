@@ -1,11 +1,6 @@
 import 'package:flutter/material.dart';
 
-// Exercise instruction or category highlight photo. Photos live in the
-// Supabase Storage bucket "exercise-images" (path is a full URL); a local
-// asset path still works for older data.
-// Photos have black backgrounds and varying ratios, so they are shown whole
-// (contain) so they are not cropped. The background matches the photo edge
-// (#101010) so the leftover space beside the photo does not look like a band.
+// Foto gerakan ditampilkan utuh dengan latar yang sama dengan tepinya
 class ExerciseImage extends StatelessWidget {
   final String path;
   final double aspectRatio;
@@ -40,8 +35,7 @@ class ExerciseImage extends StatelessWidget {
   }
 }
 
-// Loads a photo from a URL (Supabase Storage) or, for older data, from assets.
-// Shows a small spinner while downloading and [error] if it cannot be loaded.
+// Memuat foto dari URL atau asset lokal
 Widget buildPhoto(
   String path, {
   required BoxFit fit,

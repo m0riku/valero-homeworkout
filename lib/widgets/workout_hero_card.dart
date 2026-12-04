@@ -7,7 +7,7 @@ class WorkoutHeroCard extends StatelessWidget {
   final String title;
   final String duration;
   final String level;
-  // null while data is loading: dark background only
+  // null selama data dimuat: hanya latar gelap
   final String? imagePath;
   final VoidCallback? onStart;
 
@@ -39,8 +39,7 @@ class WorkoutHeroCard extends StatelessWidget {
         child: Stack(
           fit: StackFit.expand,
           children: [
-            // Highlight illustration is shown at full card height without cropping,
-            // background matches the photo edge (#101010)
+            // Ilustrasi highlight setinggi kartu tanpa terpotong
             ColoredBox(
               color: const Color(0xFF101010),
               child: imagePath == null
@@ -52,7 +51,7 @@ class WorkoutHeroCard extends StatelessWidget {
                       error: Container(color: AppColors.heroDark),
                     ),
             ),
-            // Darken the left side so the text stays readable
+            // Gelapkan sisi kiri agar teks tetap terbaca
             DecoratedBox(
               decoration: BoxDecoration(
                 gradient: LinearGradient(

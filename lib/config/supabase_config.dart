@@ -1,6 +1,4 @@
-// Supabase project "valero" connection settings.
-// The publishable key is safe to ship in the app because every table has
-// Row Level Security enabled. Never put the secret / service_role key here.
+// Pengaturan koneksi Supabase, jangan pernah taruh key service_role di sini
 class SupabaseConfig {
   static const url = 'https://nrocdeikmaxtxzojylae.supabase.co';
   static const publishableKey = 'sb_publishable_UaLW5_t45odhOjvVgqOLXw_DXnv7CaJ';

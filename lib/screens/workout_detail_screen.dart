@@ -12,7 +12,7 @@ import '../widgets/state_view.dart';
 import '../widgets/stat_card.dart';
 import 'workout_session_screen.dart';
 
-// Use case: View instructions for each exercise before starting a workout
+// Use case: Lihat instruksi tiap gerakan sebelum mulai latihan
 class WorkoutDetailScreen extends StatefulWidget {
   final Workout workout;
 

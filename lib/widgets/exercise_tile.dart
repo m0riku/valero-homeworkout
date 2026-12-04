@@ -8,7 +8,7 @@ class ExerciseTile extends StatelessWidget {
   final Exercise exercise;
   final int number;
   final bool showInstructions;
-  // false to hide rest info, e.g. before the user has set it
+  // false untuk menyembunyikan info istirahat, mis. sebelum diatur pengguna
   final bool showRest;
   final bool highlighted;
   final Widget? trailing;
@@ -137,7 +137,7 @@ class _NumberBox extends StatelessWidget {
         color: AppColors.background,
         borderRadius: BorderRadius.circular(14),
       ),
-      // Text is centered using Spacer, not alignment
+      // Teks ditengahkan dengan Spacer, bukan alignment
       child: Column(
         children: [
           const Spacer(),

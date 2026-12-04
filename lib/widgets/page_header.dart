@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../theme/app_colors.dart';
 
-// Page title with a small label above it, optional back/action button
+// Judul halaman dengan label kecil di atasnya, tombol back/aksi opsional
 class PageHeader extends StatelessWidget {
   final String label;
   final String title;
@@ -87,7 +87,7 @@ class CircleIconButton extends StatelessWidget {
   }
 }
 
-// Full-width white primary button, content positioned with Spacer
+// Tombol utama putih selebar layar, isi diposisikan dengan Spacer
 class PrimaryButton extends StatelessWidget {
   final String label;
   final IconData? icon;

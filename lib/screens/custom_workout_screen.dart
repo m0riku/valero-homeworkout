@@ -10,7 +10,7 @@ import '../widgets/exercise_tile.dart';
 import '../widgets/page_header.dart';
 import 'exercise_picker_screen.dart';
 
-// Use case: Custom workout (include: Choose exercises)
+// Use case: Latihan custom (include: Pilih gerakan)
 class CustomWorkoutScreen extends StatefulWidget {
   final ValueChanged<Workout>? onSaved;
 

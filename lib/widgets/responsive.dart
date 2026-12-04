@@ -1,17 +1,16 @@
 import 'package:flutter/material.dart';
 
-// Max content width so it does not stretch too wide on tablets
+// Lebar maksimum konten agar tidak terlalu lebar di tablet
 const double kMaxContentWidth = 560;
 
 extension ResponsiveContext on BuildContext {
   Size get screenSize => MediaQuery.sizeOf(this);
 
-  // Short screen, e.g. a small 5-inch phone
+  // Layar pendek, mis. HP kecil 5 inci
   bool get isShortScreen => screenSize.height < 700;
 }
 
-// Limits content width and centers it using Spacer.
-// On phones (width < kMaxContentWidth) the child fills the screen directly.
+// Membatasi lebar konten dan menengahkannya di layar lebar
 class ResponsiveBody extends StatelessWidget {
   final Widget child;
 
@@ -35,8 +34,7 @@ class ResponsiveBody extends StatelessWidget {
   }
 }
 
-// Column with Spacers that stays safe on short screens:
-// if the height is not enough, content scrolls and the Spacers shrink to 0.
+// Column dengan Spacer yang bisa di-scroll di layar pendek
 class ScrollableFillColumn extends StatelessWidget {
   final List<Widget> children;
   final EdgeInsetsGeometry padding;

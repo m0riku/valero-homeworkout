@@ -1,9 +1,9 @@
-// Jenis_Latihan table in the ERD
+// Tabel Jenis_Latihan di ERD
 class Workout {
   final int workoutId;
   final String name;
   final String description;
-  // Highlight photo of the trained muscles, null for custom workouts
+  // Foto highlight otot yang dilatih, null untuk latihan custom
   final String? image;
 
   const Workout({

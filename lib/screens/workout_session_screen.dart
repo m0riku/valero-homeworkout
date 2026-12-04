@@ -13,9 +13,7 @@ import '../widgets/page_header.dart';
 import '../widgets/responsive.dart';
 import 'workout_summary_screen.dart';
 
-// Use case: Start a workout
-// include: View instructions for each exercise, View rest timer
-// extend : End the workout
+// Use case: Mulai latihan
 class WorkoutSessionScreen extends StatefulWidget {
   final Workout workout;
   final List<Exercise> exercises;
@@ -41,7 +39,7 @@ class _WorkoutSessionScreenState extends State<WorkoutSessionScreen> {
   bool _resting = false;
   int _restTotal = 0;
   int _restRemaining = 0;
-  // Next position to go to once the rest is over
+  // Posisi berikutnya setelah istirahat selesai
   ({int exerciseIndex, int setNumber})? _next;
 
   bool _saving = false;
@@ -404,7 +402,7 @@ class _WorkoutSessionScreenState extends State<WorkoutSessionScreen> {
     final next = _next!;
     final nextExercise = widget.exercises[next.exerciseIndex];
     final progress = _restTotal == 0 ? 0.0 : _restRemaining / _restTotal;
-    // Timer circle adapts to the screen size
+    // Lingkaran timer menyesuaikan ukuran layar
     final size = context.screenSize;
     final circle = [
       220.0,
@@ -442,7 +440,7 @@ class _WorkoutSessionScreenState extends State<WorkoutSessionScreen> {
                     color: AppColors.primary,
                     backgroundColor: AppColors.surfaceHigh,
                   ),
-                  // Timer digits centered in the circle using Spacer
+                  // Angka timer ditengahkan dalam lingkaran dengan Spacer
                   Column(
                     children: [
                       const Spacer(),

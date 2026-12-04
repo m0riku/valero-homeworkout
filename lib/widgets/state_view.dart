@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../theme/app_colors.dart';
 
-// Loading indicator centered in the area, positioned with Spacer
+// Indikator loading di tengah area, diposisikan dengan Spacer
 class LoadingView extends StatelessWidget {
   const LoadingView({super.key});
 
@@ -31,7 +31,7 @@ class LoadingView extends StatelessWidget {
   }
 }
 
-// Empty / error message centered in the area, with an optional action button
+// Pesan kosong / error di tengah area, dengan tombol aksi opsional
 class MessageView extends StatelessWidget {
   final IconData icon;
   final String title;

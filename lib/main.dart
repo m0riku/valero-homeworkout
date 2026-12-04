@@ -12,9 +12,9 @@ import 'widgets/responsive.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  // The app only supports portrait mode
+  // Aplikasi hanya mendukung mode portrait
   await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
-  // Restores the saved login session, if any
+  // Memulihkan sesi login yang tersimpan, jika ada
   await Supabase.initialize(
     url: SupabaseConfig.url,
     anonKey: SupabaseConfig.publishableKey,
@@ -40,18 +40,18 @@ class MainApp extends StatelessWidget {
           onSurface: AppColors.textPrimary,
         ),
       ),
-      // On wide screens (tablets) content width is limited and centered
+      // Di layar lebar (tablet) lebar konten dibatasi dan ditengahkan
       builder: (context, child) => ColoredBox(
         color: AppColors.background,
         child: ResponsiveBody(child: child!),
       ),
-      // Login, onboarding, or the main app depending on the session
+      // Login, onboarding, atau aplikasi utama tergantung sesi
       home: const AuthGate(),
     );
   }
 }
 
-// Allow scrolling by dragging with mouse/trackpad (web & desktop), not just touch
+// Izinkan scroll dengan drag mouse/trackpad (web & desktop), tidak hanya sentuhan
 class AppScrollBehavior extends MaterialScrollBehavior {
   const AppScrollBehavior();
 
@@ -63,12 +63,12 @@ class AppScrollBehavior extends MaterialScrollBehavior {
     PointerDeviceKind.stylus,
   };
 
-  // Soft bounce at the scroll edges, applied to every page
+  // Pantulan lembut di tepi scroll, berlaku di semua halaman
   @override
   ScrollPhysics getScrollPhysics(BuildContext context) =>
       const SoftBouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics());
 
-  // Disable the stretch/glow effect when scrolling hits the edge
+  // Matikan efek stretch/glow saat scroll mentok di tepi
   @override
   Widget buildOverscrollIndicator(
     BuildContext context,
@@ -77,8 +77,7 @@ class AppScrollBehavior extends MaterialScrollBehavior {
   ) => child;
 }
 
-// Like BouncingScrollPhysics, but pulling at the edge is much heavier
-// so content only shifts slightly when force-scrolled
+// Seperti BouncingScrollPhysics, tapi tarikan di tepi jauh lebih berat
 class SoftBouncingScrollPhysics extends BouncingScrollPhysics {
   const SoftBouncingScrollPhysics({super.parent});
 
@@ -86,12 +85,12 @@ class SoftBouncingScrollPhysics extends BouncingScrollPhysics {
   SoftBouncingScrollPhysics applyTo(ScrollPhysics? ancestor) =>
       SoftBouncingScrollPhysics(parent: buildParent(ancestor));
 
-  // Flutter default: 0.52. The smaller the value, the less it stretches.
+  // Default Flutter: 0.52. Makin kecil nilainya, makin sedikit tertarik.
   @override
   double frictionFactor(double overscrollFraction) =>
       0.15 * math.pow(1 - overscrollFraction, 2);
 
-  // Maximum distance content may be pulled past the edge (in pixels)
+  // Jarak maksimum konten boleh ditarik melewati tepi (dalam piksel)
   static const double maxOverscroll = 40;
 
   @override
@@ -99,14 +98,14 @@ class SoftBouncingScrollPhysics extends BouncingScrollPhysics {
     final min = position.minScrollExtent - maxOverscroll;
     final max = position.maxScrollExtent + maxOverscroll;
 
-    // Already at the limit and still pulled outward: hold in place
+    // Sudah di batas dan masih ditarik keluar: tahan di tempat
     if (value < position.pixels && position.pixels <= min) {
       return value - position.pixels;
     }
     if (max <= position.pixels && position.pixels < value) {
       return value - position.pixels;
     }
-    // About to cross the limit: stop exactly at the limit
+    // Hampir melewati batas: berhenti tepat di batas
     if (value < min && min < position.pixels) return value - min;
     if (position.pixels < max && max < value) return value - max;
     return 0;

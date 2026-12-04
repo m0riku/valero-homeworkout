@@ -2,8 +2,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../models/profile.dart';
 
-// The profile is stored in the Supabase "profil" table, one row per
-// (anonymous) account. Loaded once at startup so it can be read without await.
+// Profil disimpan di tabel Supabase "profil", dimuat sekali saat startup
 class ProfileRepository {
   ProfileRepository._();
   static final instance = ProfileRepository._();
@@ -26,10 +25,10 @@ class ProfileRepository {
         .maybeSingle();
     try {
       _profile = row == null ? null : Profile.fromJson(row);
-      // Make sure the saved goal still exists in the list of options
+      // Pastikan tujuan yang tersimpan masih ada di daftar pilihan
       _profile?.goal;
     } catch (_) {
-      // Old or invalid data: treat as no profile and redo onboarding
+      // Data lama atau tidak valid: anggap belum ada profil dan ulang onboarding
       _profile = null;
     }
   }

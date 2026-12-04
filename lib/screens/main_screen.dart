@@ -7,8 +7,7 @@ import 'history_screen.dart';
 import 'home_screen.dart';
 import 'workout_list_screen.dart';
 
-// Main shell with bottom navigation.
-// Tabs are rebuilt on every selection so their data is always reloaded.
+// Kerangka utama dengan navigasi bawah
 class MainScreen extends StatefulWidget {
   const MainScreen({super.key});
 
@@ -18,7 +17,7 @@ class MainScreen extends StatefulWidget {
 
 class _MainScreenState extends State<MainScreen> {
   int _index = 0;
-  // Tab on the workout page: 0 Rekomendasi, 1 Latihanmu
+  // Tab di halaman latihan: 0 Rekomendasi, 1 Latihanmu
   int _workoutTab = 0;
 
   void _goTo(int index, {int workoutTab = 0}) => setState(() {
@@ -31,12 +30,12 @@ class _MainScreenState extends State<MainScreen> {
     final body = switch (_index) {
       0 => const HomeScreen(),
       1 => WorkoutListScreen(
-        // Different key per tab so the initial tab changes too
+        // Key berbeda per tab agar tab awal ikut berubah
         key: ValueKey(_workoutTab),
         initialTab: _workoutTab,
         onCreateWorkout: () => _goTo(2),
       ),
-      // After saving, show it in the "Latihanmu" tab
+      // Setelah disimpan, tampilkan di tab "Latihanmu"
       2 => CustomWorkoutScreen(onSaved: (_) => _goTo(1, workoutTab: 1)),
       _ => const HistoryScreen(),
     };

@@ -1,10 +1,10 @@
-// Gerakan table in the ERD, id_latihan is a FK to Jenis_Latihan
+// Tabel Gerakan di ERD, id_latihan adalah FK ke Jenis_Latihan
 class Exercise {
   final int exerciseId;
   final int workoutId;
   final String name;
   final String instructions;
-  // Instruction photo URL in the Supabase Storage bucket exercise-images
+  // URL foto instruksi di bucket Supabase Storage exercise-images
   final String? image;
   final int reps;
   final int set;
@@ -66,6 +66,6 @@ class Exercise {
     order: order ?? this.order,
   );
 
-  // Estimated duration: 3 seconds per rep plus rest between sets
+  // Estimasi durasi: 3 detik per repetisi ditambah istirahat antar set
   int get estimatedSeconds => set * reps * 3 + (set - 1) * restSecond;
 }

@@ -4,10 +4,7 @@ import '../models/exercise.dart';
 import '../models/history.dart';
 import '../models/workout.dart';
 
-// Data source: Supabase tables jenis_latihan, gerakan and histori.
-// Built-in workouts have user_id null and are visible to everyone; custom
-// workouts and history belong to the logged-in user (enforced by RLS).
-// Data is fetched once per login and cached in memory.
+// Sumber data Supabase, diambil sekali per login dan di-cache di memori
 class WorkoutRepository {
   WorkoutRepository._();
   static final instance = WorkoutRepository._();
@@ -19,7 +16,7 @@ class WorkoutRepository {
   final List<History> _history = [];
   Future<void>? _loading;
 
-  // Ids of user-created workouts, to tell them apart from built-in ones
+  // Id latihan buatan pengguna, untuk membedakan dari latihan bawaan
   final Set<int> _customWorkoutIds = {};
 
   static const _workoutColumns = 'id_latihan, nama, deskripsi, gambar, user_id';
@@ -31,7 +28,7 @@ class WorkoutRepository {
 
   Future<void> _ensureLoaded() {
     final loading = _loading ??= _loadAll();
-    // A failed load (e.g. no internet) is retried on the next call
+    // Jika gagal dimuat (mis. tanpa internet), dicoba lagi pada panggilan berikutnya
     return loading.catchError((Object e) {
       _loading = null;
       throw e;
@@ -73,8 +70,7 @@ class WorkoutRepository {
     return List.unmodifiable(_workouts);
   }
 
-  // true for user-created workouts, false for built-in categories.
-  // Call after data is loaded (e.g. after getWorkouts).
+  // true untuk latihan buatan pengguna, panggil setelah data dimuat
   bool isCustomWorkout(int workoutId) => _customWorkoutIds.contains(workoutId);
 
   Future<Workout?> getWorkoutById(int workoutId) async {
@@ -96,7 +92,7 @@ class WorkoutRepository {
       ..sort((a, b) => a.order.compareTo(b.order));
   }
 
-  // Unique exercises (by name) to choose from when building a custom workout
+  // Gerakan unik (berdasarkan nama) untuk dipilih saat menyusun latihan custom
   Future<List<Exercise>> getExerciseLibrary() async {
     final all = await getAllExercises();
     final seen = <String>{};
@@ -106,7 +102,7 @@ class WorkoutRepository {
     ];
   }
 
-  // Most recent history first
+  // Histori terbaru di atas
   Future<List<History>> getHistory() async {
     await _ensureLoaded();
     return _history.toList()..sort((a, b) => b.datetime.compareTo(a.datetime));
@@ -119,7 +115,7 @@ class WorkoutRepository {
   }) async {
     await _ensureLoaded();
 
-    // user_id is filled in by the database (default auth.uid())
+    // user_id diisi oleh database (default auth.uid())
     final row = await _db
         .from('jenis_latihan')
         .insert({'nama': name, 'deskripsi': description})

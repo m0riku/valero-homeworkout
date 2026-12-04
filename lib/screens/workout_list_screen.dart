@@ -10,9 +10,7 @@ import '../widgets/page_header.dart';
 import '../widgets/state_view.dart';
 import 'workout_detail_screen.dart';
 
-// Use case: Choose a workout type
-// The "Rekomendasi" tab lists built-in categories, the "Latihanmu" tab lists
-// custom workouts created by the user and stored on the device.
+// Use case: Pilih jenis latihan (bawaan atau custom)
 class WorkoutListScreen extends StatefulWidget {
   final int initialTab;
   final VoidCallback? onCreateWorkout;
@@ -106,7 +104,7 @@ class _WorkoutListScreenState extends State<WorkoutListScreen> {
                             title: 'Belum ada latihanmu',
                             message:
                                 'Susun latihan sendiri dari gerakan yang '
-                                'tersedia. Latihan hanya tersimpan di HP ini.',
+                                'tersedia. Latihan hanya bisa dilihat olehmu.',
                             actionLabel: 'Buat latihan',
                             onAction: widget.onCreateWorkout,
                           )
@@ -154,7 +152,7 @@ class _WorkoutListScreenState extends State<WorkoutListScreen> {
   }
 }
 
-// Pill-shaped tab switcher, the active tab is highlighted
+// Pengalih tab berbentuk pil, tab aktif disorot
 class _TabSwitch extends StatelessWidget {
   final List<String> labels;
   final int current;
@@ -191,7 +189,7 @@ class _TabSwitch extends StatelessWidget {
                         : Colors.transparent,
                     borderRadius: BorderRadius.circular(20),
                   ),
-                  // Text is centered using Spacer
+                  // Teks ditengahkan dengan Spacer
                   child: Row(
                     children: [
                       const Spacer(),
@@ -301,7 +299,7 @@ class _WorkoutCard extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 14),
-              // Wrap so chips move to a new line on narrow screens
+              // Wrap agar chip pindah baris di layar sempit
               Wrap(
                 spacing: 8,
                 runSpacing: 8,

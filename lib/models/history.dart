@@ -1,11 +1,11 @@
-// Histori table in the ERD, id_latihan is a FK to Jenis_Latihan
+// Tabel Histori di ERD, id_latihan adalah FK ke Jenis_Latihan
 class History {
   final int historyId;
   final int workoutId;
   final DateTime datetime;
-  // In seconds
+  // Dalam detik
   final int durationSeconds;
-  // false if the workout was ended before all sets were done
+  // false jika latihan diakhiri sebelum semua set selesai
   final bool completed;
 
   const History({
@@ -19,10 +19,10 @@ class History {
   factory History.fromJson(Map<String, dynamic> json) => History(
     historyId: json['id_histori'] as int,
     workoutId: json['id_latihan'] as int,
-    // Supabase returns UTC timestamps; convert so day grouping uses local time
+    // Supabase mengembalikan waktu UTC; dikonversi agar pengelompokan hari pakai waktu lokal
     datetime: DateTime.parse(json['datetime'] as String).toLocal(),
     durationSeconds: json['durasi_latihan'] as int,
-    // Older history did not record a status, treat it as completed
+    // Histori lama tidak mencatat status, anggap selesai
     completed: json['selesai'] as bool? ?? true,
   );
 

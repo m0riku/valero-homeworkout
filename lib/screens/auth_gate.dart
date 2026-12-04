@@ -7,10 +7,7 @@ import '../widgets/page_header.dart';
 import 'main_screen.dart';
 import 'onboarding_screen.dart';
 
-// No login screen: on first launch the app signs in anonymously so the
-// user's data can be stored in Supabase. The session is kept on the device,
-// so the same account is used every time the app opens.
-// Then shows onboarding if there is no profile yet, otherwise the main app.
+// Login anonim, lalu tampilkan onboarding atau aplikasi utama
 class AuthGate extends StatefulWidget {
   const AuthGate({super.key});
 

@@ -7,8 +7,7 @@ import '../widgets/app_text_field.dart';
 import '../widgets/page_header.dart';
 import 'main_screen.dart';
 
-// Shown once when the app is opened for the first time.
-// Fills in the profile: name, fitness goal, and available time.
+// Onboarding sekali di awal untuk mengisi profil
 class OnboardingScreen extends StatefulWidget {
   const OnboardingScreen({super.key});
 
@@ -83,7 +82,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     final last = _step == _stepCount - 1;
 
     return PopScope(
-      // Android back button goes back one step instead of leaving the app
+      // Tombol back Android mundur satu langkah, bukan keluar aplikasi
       canPop: _step == 0,
       onPopInvokedWithResult: (didPop, _) {
         if (!didPop) _goTo(_step - 1);
@@ -105,7 +104,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               Expanded(
                 child: PageView(
                   controller: _controller,
-                  // Steps only change via the button so input gets validated
+                  // Langkah hanya berganti lewat tombol agar input tervalidasi
                   physics: const NeverScrollableScrollPhysics(),
                   children: [
                     _StepPage(
@@ -201,7 +200,7 @@ class _ProgressHeader extends StatelessWidget {
       height: 44,
       child: Row(
         children: [
-          // Still takes up space on the first step so the layout does not shift
+          // Tetap memakan ruang di langkah pertama agar layout tidak bergeser
           Opacity(
             opacity: onBack == null ? 0 : 1,
             child: CircleIconButton(

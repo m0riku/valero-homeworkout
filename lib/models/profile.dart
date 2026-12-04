@@ -1,9 +1,9 @@
-// User profile from onboarding, stored on the device (offline)
+// Profil pengguna dari onboarding
 class Profile {
   final String name;
-  // Id from FitnessGoal.all
+  // Id dari FitnessGoal.all
   final String goalId;
-  // Time available for working out per day, in minutes
+  // Waktu latihan yang tersedia per hari, dalam menit
   final int dailyMinutes;
 
   const Profile({
@@ -27,8 +27,7 @@ class Profile {
   FitnessGoal get goal => FitnessGoal.all.firstWhere((t) => t.id == goalId);
 }
 
-// Routine fitness goals for health. Each goal has a rotation pattern of
-// categories (id_latihan) used as the main workout, rotating every day.
+// Tujuan kebugaran, masing-masing dengan rotasi kategori harian
 class FitnessGoal {
   final String id;
   final String label;
@@ -42,7 +41,7 @@ class FitnessGoal {
     required this.rotation,
   });
 
-  // Category id_latihan: 1 Upper Body, 2 Legs & Glutes, 3 Core, 4 Cardio
+  // Kategori id_latihan: 1 Tubuh Atas, 2 Kaki & Bokong, 3 Core, 4 Kardio
   static const all = [
     FitnessGoal(
       id: 'turun_berat_badan',
@@ -70,7 +69,7 @@ class FitnessGoal {
     ),
   ];
 
-  // Today's main workout, alternating according to the rotation pattern
+  // Latihan utama hari ini, bergantian sesuai pola rotasi
   int workoutForDay(DateTime day) {
     final dayIndex = DateTime(
       day.year,
@@ -81,7 +80,7 @@ class FitnessGoal {
   }
 }
 
-// Short names of built-in categories for the banner and daily plan
+// Nama pendek kategori bawaan untuk banner dan rencana harian
 const categoryShortNames = {
   1: 'Tubuh Atas\n& Punggung',
   2: 'Kaki &\nBokong',
@@ -89,5 +88,5 @@ const categoryShortNames = {
   4: 'Kardio &\nKelincahan',
 };
 
-// Daily workout time options in onboarding, in minutes
+// Pilihan waktu latihan harian di onboarding, dalam menit
 const dailyMinuteOptions = [10, 20, 30, 45];
